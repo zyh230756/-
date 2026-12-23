@@ -1,0 +1,20 @@
+# 依赖与构建产物
+node_modules/
+__pycache__/
+*.pyc
+
+# 运行期数据（可执行 npm run seed 重新生成）
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+
+# 日志与临时文件
+*.log
+tmp/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 微信开发者工具本地私有配置
+project.private.config.json

@@ -1,0 +1,109 @@
+<view class="page order-detail-page">
+  <view class="state-block" wx:if="{{loading}}">
+    <view class="state-spinner"></view>
+    <view class="state-text">订单详情加载中…</view>
+  </view>
+
+  <view class="state-block" wx:elif="{{error}}">
+    <view class="state-text">{{error}}</view>
+    <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <!-- 状态头 -->
+    <view class="status-hero status-{{order.status}}">
+      <view class="status-title">{{order.statusText}}</view>
+      <view class="status-desc">{{statusDesc}}</view>
+      <view class="status-actions" wx:if="{{order.status === 'unpaid'}}">
+        <view class="status-btn" bindtap="pay">去支付 ¥{{order.totalText}}</view>
+      </view>
+    </view>
+
+    <!-- 收货地址 -->
+    <view class="card address-card" wx:if="{{order.address}}">
+      <text class="addr-icon">📍</text>
+      <view class="addr-body">
+        <view class="addr-top">
+          <text class="addr-name">{{order.address.name}}</text>
+          <text class="addr-phone">{{order.address.phone}}</text>
+        </view>
+        <view class="addr-detail">{{order.address.region}} {{order.address.detail}}</view>
+      </view>
+    </view>
+
+    <!-- 商品清单 -->
+    <view class="card goods-card">
+      <view class="goods-head">商品清单</view>
+      <view class="goods-item" wx:for="{{items}}" wx:key="_key">
+        <image class="goods-cover" src="{{item.coverUrl}}" mode="aspectFill" />
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-spec">{{item.specName}}</view>
+        </view>
+        <view class="goods-right">
+          <view class="goods-price">¥{{item.priceText}}</view>
+          <view class="goods-qty">x{{item.qty}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 金额明细 -->
+    <view class="card amount-card">
+      <view class="amount-row">
+        <text class="amount-label">商品金额</text>
+        <text class="amount-value">¥{{order.goodsText}}</text>
+      </view>
+      <view class="amount-row">
+        <text class="amount-label">运费</text>
+        <text class="amount-value">{{order.freight ? '¥' + order.freightText : '免运费'}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="amount-row">
+        <text class="amount-label amount-label-strong">实付金额</text>
+        <text class="amount-total">¥{{order.totalText}}</text>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="card info-card">
+      <view class="info-row">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{order.orderNo}}</text>
+        <text class="copy-btn" bindtap="copyOrderNo">复制</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">下单时间</text>
+        <text class="info-value">{{order.createTimeText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.payTimeText}}">
+        <text class="info-label">支付时间</text>
+        <text class="info-value">{{order.payTimeText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.remark}}">
+        <text class="info-label">订单备注</text>
+        <text class="info-value">{{order.remark}}</text>
+      </view>
+    </view>
+
+    <!-- 时间轴 -->
+    <view class="card timeline-card" wx:if="{{timeline.length}}">
+      <view class="goods-head">订单进度</view>
+      <view class="timeline">
+        <view class="timeline-node" wx:for="{{timeline}}" wx:key="_key">
+          <view class="timeline-axis">
+            <view class="timeline-dot {{index === 0 ? 'timeline-dot-active' : ''}}"></view>
+            <view class="timeline-line" wx:if="{{!item.isLast}}"></view>
+          </view>
+          <view class="timeline-content">
+            <view class="timeline-text {{index === 0 ? 'timeline-text-active' : ''}}">{{item.text}}</view>
+            <view class="timeline-time">{{item.timeText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="order-detail-footer">
+      <view class="footer-btn" bindtap="goOrders">返回订单列表</view>
+    </view>
+  </block>
+</view>

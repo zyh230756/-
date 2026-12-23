@@ -1,0 +1,79 @@
+<view class="page orders-page">
+  <view wx:if="{{needLogin}}" class="login-wrap">
+    <empty-state text="登录后查看订单" tip="登录即可同步你的全部订单" btn-text="去登录" bind:action="goLogin" />
+  </view>
+
+  <block wx:else>
+    <!-- 状态 tab -->
+    <view class="tab-bar">
+      <view
+        class="tab-item {{active === item.key ? 'tab-active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="switchTab"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="orders-body">
+      <view class="state-block" wx:if="{{loading}}">
+        <view class="state-spinner"></view>
+        <view class="state-text">订单加载中…</view>
+      </view>
+
+      <view class="state-block" wx:elif="{{error}}">
+        <view class="state-text">{{error}}</view>
+        <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+      </view>
+
+      <block wx:elif="{{list.length}}">
+        <view class="order-card" wx:for="{{list}}" wx:key="id">
+          <view class="order-head">
+            <view class="order-head-left">
+              <text class="order-no">订单号 {{item.orderNo}}</text>
+              <text class="order-time">{{item.createTimeText}}</text>
+            </view>
+            <text class="order-status order-status-{{item.status}}">{{item.statusText}}</text>
+          </view>
+
+          <view class="order-goods" data-id="{{item.id}}" bindtap="goDetail">
+            <view class="order-item" wx:for="{{item.items}}" wx:for-item="goods" wx:key="_key">
+              <image class="order-cover" src="{{goods.coverUrl}}" mode="aspectFill" />
+              <view class="order-item-info">
+                <view class="order-item-name">{{goods.name}}</view>
+                <view class="order-item-spec">{{goods.specName}}</view>
+              </view>
+              <view class="order-item-right">
+                <view class="order-item-price">¥{{goods.priceText}}</view>
+                <view class="order-item-qty">x{{goods.qty}}</view>
+              </view>
+            </view>
+          </view>
+
+          <view class="order-sum">
+            <text>共 {{item.count}} 件</text>
+            <text class="order-sum-amount">合计 ¥{{item.totalText}}</text>
+          </view>
+
+          <view class="order-actions">
+            <view
+              class="order-btn order-btn-primary"
+              wx:if="{{item.status === 'unpaid'}}"
+              data-id="{{item.id}}"
+              bindtap="pay"
+            >去支付</view>
+            <view class="order-btn" data-id="{{item.id}}" bindtap="goDetail">查看详情</view>
+          </view>
+        </view>
+      </block>
+
+      <empty-state
+        wx:else
+        text="暂无相关订单"
+        tip="去挑点新鲜农产品，助农也助己"
+        btn-text="去逛逛"
+        bind:action="goIndex"
+      />
+    </view>
+  </block>
+</view>

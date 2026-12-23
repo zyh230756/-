@@ -1,0 +1,318 @@
+/* pages/index/index.wxss */
+.index-page {
+  min-height: 100vh;
+  background-color: #f5f7f5;
+  padding-bottom: 40rpx;
+}
+
+/* ---------------------------------------------- 顶部渐变头部 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-left: 24rpx;
+  padding-right: 24rpx;
+  padding-bottom: 64rpx;
+  background-image: linear-gradient(135deg, #14532d 0%, #15803d 46%, #16a34a 100%);
+}
+
+.hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hero-deco-1 {
+  width: 280rpx;
+  height: 280rpx;
+  right: -90rpx;
+  top: -70rpx;
+}
+
+.hero-deco-2 {
+  width: 180rpx;
+  height: 180rpx;
+  left: -70rpx;
+  bottom: -80rpx;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.hero-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding-right: 190rpx;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.location-icon {
+  font-size: 26rpx;
+}
+
+.location-text {
+  margin-left: 6rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hero-slogan {
+  position: relative;
+  margin-top: 2rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.search-box {
+  position: relative;
+  margin-top: 24rpx;
+  height: 76rpx;
+  padding: 0 12rpx 0 24rpx;
+  display: flex;
+  align-items: center;
+  border-radius: 40rpx;
+  background-color: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(6, 78, 59, 0.18);
+}
+
+.search-icon {
+  font-size: 26rpx;
+  opacity: 0.75;
+}
+
+.search-ph {
+  flex: 1;
+  margin-left: 12rpx;
+  font-size: 26rpx;
+  color: #9ca3af;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-btn {
+  height: 56rpx;
+  padding: 0 26rpx;
+  border-radius: 28rpx;
+  background-image: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------------------------------------- 内容区 */
+.body {
+  position: relative;
+  margin-top: -40rpx;
+  padding-bottom: 20rpx;
+}
+
+.banner-wrap {
+  padding: 0 24rpx;
+}
+
+.banner {
+  height: 300rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 20rpx rgba(31, 41, 55, 0.08);
+}
+
+.banner-img {
+  width: 100%;
+  height: 300rpx;
+}
+
+/* 分类金刚区 */
+.kingkong {
+  display: flex;
+  align-items: flex-start;
+  margin: 20rpx 24rpx 0;
+  padding: 24rpx 8rpx 20rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+}
+
+.kk-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kk-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background-color: #ecfdf5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kk-img {
+  width: 52rpx;
+  height: 52rpx;
+}
+
+.kk-emoji {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.kk-char {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.kk-name {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #1f2937;
+}
+
+.kk-sub {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: #9ca3af;
+}
+
+.section-emoji {
+  margin-right: 8rpx;
+  font-size: 30rpx;
+}
+
+/* 助农专区横向滚动 */
+.hz-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.hz-inner {
+  display: inline-flex;
+  padding: 0 24rpx 8rpx;
+}
+
+.hz-item {
+  width: 300rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 热销榜 */
+.hot-card {
+  margin: 0 24rpx;
+  padding: 8rpx 24rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+}
+
+.hot-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eceef0;
+}
+
+.hot-row:last-child {
+  border-bottom: none;
+}
+
+.hot-rank {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.hot-rank-1 {
+  background-image: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+.hot-rank-2 {
+  background-image: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.hot-rank-3 {
+  background-image: linear-gradient(135deg, #a3a3a3 0%, #9ca3af 100%);
+}
+
+.hot-cover {
+  width: 130rpx;
+  height: 130rpx;
+  margin-left: 18rpx;
+  border-radius: 12rpx;
+  background-color: #f3f4f6;
+  flex-shrink: 0;
+}
+
+.hot-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.hot-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.hot-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.hot-price-row {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+}
+
+.hot-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ea580c;
+  line-height: 1;
+}
+
+.hot-price-row .tag {
+  margin-left: 12rpx;
+}
+
+/* 为你推荐瀑布流 */
+.waterfall {
+  display: flex;
+  padding: 0 24rpx;
+}
+
+.waterfall-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.waterfall-col-left {
+  margin-right: 16rpx;
+}
+
+.waterfall-cell {
+  margin-bottom: 16rpx;
+}

@@ -1,0 +1,110 @@
+<view class="page cart-page">
+  <!-- 未登录 -->
+  <view wx:if="{{needLogin}}" class="cart-empty-wrap">
+    <empty-state
+      text="登录后查看购物车"
+      tip="登录即可同步购物车、地址与订单"
+      btn-text="去登录"
+      bind:action="goLogin"
+    />
+  </view>
+
+  <block wx:else>
+    <!-- 加载中 -->
+    <view class="state-block" wx:if="{{loading}}">
+      <view class="state-spinner"></view>
+      <view class="state-text">购物车加载中…</view>
+    </view>
+
+    <!-- 加载失败 -->
+    <view class="state-block" wx:elif="{{error}}">
+      <view class="state-text">{{error}}</view>
+      <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+    </view>
+
+    <!-- 有商品 -->
+    <block wx:elif="{{list.length}}">
+      <view class="cart-tip">
+        <text>共 {{totalQty}} 件商品</text>
+        <text class="cart-tip-right">满 39 元免运费</text>
+      </view>
+
+      <view class="cart-list">
+        <view class="cart-item" wx:for="{{list}}" wx:key="id">
+          <view
+            class="checkbox {{item.checked ? 'checked' : ''}}"
+            data-index="{{index}}"
+            bindtap="toggleItem"
+          >
+            <text wx:if="{{item.checked}}" class="check-icon">✓</text>
+          </view>
+
+          <image
+            class="cart-cover"
+            src="{{item.coverUrl}}"
+            mode="aspectFill"
+            data-id="{{item.goodsId}}"
+            bindtap="goDetail"
+          />
+
+          <view class="cart-info">
+            <view class="cart-name" data-id="{{item.goodsId}}" bindtap="goDetail">{{item.name}}</view>
+            <view class="cart-spec">{{item.specName}}</view>
+            <view class="cart-stock" wx:if="{{item.lowStock}}">仅剩 {{item.stock}} 件</view>
+
+            <view class="cart-line">
+              <view class="cart-price"><text class="price-symbol">¥</text>{{item.priceText}}</view>
+              <view class="stepper">
+                <view
+                  class="step-btn {{item.qty > 1 ? '' : 'step-btn-disabled'}}"
+                  data-index="{{index}}"
+                  data-type="minus"
+                  bindtap="changeQty"
+                >−</view>
+                <view class="step-num">{{item.qty}}</view>
+                <view
+                  class="step-btn"
+                  data-index="{{index}}"
+                  data-type="plus"
+                  bindtap="changeQty"
+                >+</view>
+              </view>
+            </view>
+          </view>
+
+          <view class="cart-del" data-id="{{item.id}}" bindtap="deleteItem">删除</view>
+        </view>
+      </view>
+
+      <view class="cart-footer-space"></view>
+
+      <!-- 底部结算栏 -->
+      <view class="cart-bar">
+        <view class="select-all" bindtap="toggleAll">
+          <view class="checkbox {{allChecked ? 'checked' : ''}}">
+            <text wx:if="{{allChecked}}" class="check-icon">✓</text>
+          </view>
+          <text class="select-all-text">全选</text>
+        </view>
+        <view class="cart-total">
+          <text class="total-label">合计：</text>
+          <text class="total-price">¥{{checkedAmount}}</text>
+        </view>
+        <view class="checkout-btn {{checkedCount ? '' : 'checkout-btn-disabled'}}" bindtap="goCheckout">
+          去结算({{checkedCount}})
+        </view>
+        <view class="cart-bar-safe"></view>
+      </view>
+    </block>
+
+    <!-- 空购物车 -->
+    <view wx:else class="cart-empty-wrap">
+      <empty-state
+        text="购物车还是空的"
+        tip="挑几样新鲜农产品，一起为农户加把劲"
+        btn-text="去逛逛"
+        bind:action="goIndex"
+      />
+    </view>
+  </block>
+</view>

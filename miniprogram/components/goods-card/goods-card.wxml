@@ -1,0 +1,26 @@
+<view class="gcard" catchtap="onTap">
+  <view class="gcard-cover-wrap">
+    <image class="gcard-cover" src="{{coverUrl}}" mode="aspectFill" lazy-load="{{true}}" />
+    <view class="gcard-cover-empty" wx:if="{{!coverUrl}}">
+      <text>暂无图片</text>
+    </view>
+    <view class="gcard-rank" wx:if="{{rank > 0}}">{{rank}}</view>
+    <view class="gcard-tag" wx:if="{{tagText}}">{{tagText}}</view>
+  </view>
+
+  <view class="gcard-body">
+    <view class="gcard-name">{{item.name}}</view>
+    <view class="gcard-sub" wx:if="{{item.subtitle}}">{{item.subtitle}}</view>
+    <view class="gcard-meta">
+      <text class="gcard-origin">{{item.origin}}</text>
+      <text class="gcard-sales">已售 {{salesText}}</text>
+    </view>
+    <view class="gcard-bottom">
+      <view class="gcard-price">
+        <text class="gcard-symbol">¥</text>{{priceText}}
+        <text class="gcard-from" wx:if="{{hasRange}}">起</text>
+      </view>
+      <view class="gcard-rating" wx:if="{{item.rating}}">★ {{item.rating}}</view>
+    </view>
+  </view>
+</view>

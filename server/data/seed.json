@@ -1,0 +1,583 @@
+{
+ "categories": [
+  {
+   "id": "1",
+   "name": "新鲜水果",
+   "parent_id": "0",
+   "sort": "1"
+  },
+  {
+   "id": "2",
+   "name": "时令蔬菜",
+   "parent_id": "0",
+   "sort": "2"
+  },
+  {
+   "id": "3",
+   "name": "粮油米面",
+   "parent_id": "0",
+   "sort": "3"
+  },
+  {
+   "id": "4",
+   "name": "禽蛋肉类",
+   "parent_id": "0",
+   "sort": "4"
+  },
+  {
+   "id": "11",
+   "name": "柑橘类",
+   "parent_id": "1",
+   "sort": "1"
+  },
+  {
+   "id": "12",
+   "name": "苹果梨类",
+   "parent_id": "1",
+   "sort": "2"
+  },
+  {
+   "id": "13",
+   "name": "叶菜类",
+   "parent_id": "2",
+   "sort": "1"
+  },
+  {
+   "id": "14",
+   "name": "根茎类",
+   "parent_id": "2",
+   "sort": "2"
+  },
+  {
+   "id": "15",
+   "name": "大米",
+   "parent_id": "3",
+   "sort": "1"
+  },
+  {
+   "id": "16",
+   "name": "食用油",
+   "parent_id": "3",
+   "sort": "2"
+  },
+  {
+   "id": "17",
+   "name": "鸡蛋",
+   "parent_id": "4",
+   "sort": "1"
+  }
+ ],
+ "goods": [
+  {
+   "id": "1",
+   "shop_name": "橙心橙意果园",
+   "category_id": "11",
+   "name": "赣南脐橙 现摘现发",
+   "subtitle": "皮薄多汁 甜度14度以上",
+   "main_img": "/uploads/seed/goods-1.jpg",
+   "origin": "江西省赣州市信丰县",
+   "is_zhunong": "1",
+   "min_price": "19.90",
+   "max_price": "34.90",
+   "sales": "128",
+   "rating": "4.8",
+   "review_count": "5",
+   "detail": "产地：江西省赣州市信丰县。果园现摘，48小时内发货，不打蜡不催熟。",
+   "cover": "/static/goods/goods-1.jpg"
+  },
+  {
+   "id": "2",
+   "shop_name": "橙心橙意果园",
+   "category_id": "11",
+   "name": "不知火丑橘 春见耙耙柑",
+   "subtitle": "易剥无籽 酸甜适中",
+   "main_img": "/uploads/seed/goods-2.jpg",
+   "origin": "四川省眉山市",
+   "is_zhunong": "1",
+   "min_price": "24.90",
+   "max_price": "42.90",
+   "sales": "76",
+   "rating": "4.5",
+   "review_count": "2",
+   "detail": "产地：四川省眉山市。树上自然熟，甜度稳定。",
+   "cover": "/static/goods/goods-2.jpg"
+  },
+  {
+   "id": "3",
+   "shop_name": "黑土地粮仓",
+   "category_id": "15",
+   "name": "五常稻花香2号 新米",
+   "subtitle": "当年新米 米香浓郁",
+   "main_img": "/uploads/seed/goods-3.jpg",
+   "origin": "黑龙江省哈尔滨市五常市",
+   "is_zhunong": "1",
+   "min_price": "59.90",
+   "max_price": "109.90",
+   "sales": "302",
+   "rating": "5.0",
+   "review_count": "1",
+   "detail": "产地：黑龙江省五常市。稻花香2号，真空包装，5kg起发。",
+   "cover": "/static/goods/goods-3.jpg"
+  },
+  {
+   "id": "4",
+   "shop_name": "黑土地粮仓",
+   "category_id": "15",
+   "name": "滞销帮扶 农户自留小米",
+   "subtitle": "颗粒饱满 助农价",
+   "main_img": "/uploads/seed/goods-4.jpg",
+   "origin": "山西省吕梁市",
+   "is_zhunong": "1",
+   "min_price": "14.90",
+   "max_price": "22.90",
+   "sales": "12",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "本批为农户库存滞销小米，平台助农价销售。",
+   "cover": "/static/goods/goods-4.jpg"
+  },
+  {
+   "id": "5",
+   "shop_name": "山野鲜蔬合作社",
+   "category_id": "14",
+   "name": "沙地红薯 蜜薯",
+   "subtitle": "烤着流糖心 软糯香甜",
+   "main_img": "/uploads/seed/goods-5.jpg",
+   "origin": "云南省昆明市",
+   "is_zhunong": "1",
+   "min_price": "9.90",
+   "max_price": "15.90",
+   "sales": "6",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：云南省昆明市。沙地种植，糖化后发货。",
+   "cover": "/static/goods/goods-5.jpg"
+  },
+  {
+   "id": "6",
+   "shop_name": "山野鲜蔬合作社",
+   "category_id": "13",
+   "name": "高山娃娃菜",
+   "subtitle": "海拔1800米 清甜无渣",
+   "main_img": "/uploads/seed/goods-6.jpg",
+   "origin": "云南省昆明市",
+   "is_zhunong": "1",
+   "min_price": "6.90",
+   "max_price": "12.90",
+   "sales": "340",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：云南省昆明市。高原冷凉气候种植，冷链发货。",
+   "cover": "/static/goods/goods-6.jpg"
+  },
+  {
+   "id": "7",
+   "shop_name": "山野鲜蔬合作社",
+   "category_id": "13",
+   "name": "有机小油菜",
+   "subtitle": "无农残检测 现摘现发",
+   "main_img": "/uploads/seed/goods-7.jpg",
+   "origin": "云南省昆明市",
+   "is_zhunong": "0",
+   "min_price": "3.90",
+   "max_price": "6.90",
+   "sales": "156",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：云南省昆明市。有机认证基地直供。",
+   "cover": "/static/goods/goods-7.jpg"
+  },
+  {
+   "id": "8",
+   "shop_name": "山野鲜蔬合作社",
+   "category_id": "14",
+   "name": "山东黄心土豆",
+   "subtitle": "粉糯起沙 炖菜神器",
+   "main_img": "/uploads/seed/goods-8.jpg",
+   "origin": "山东省滕州市",
+   "is_zhunong": "0",
+   "min_price": "8.90",
+   "max_price": "15.90",
+   "sales": "210",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：山东省滕州市。黄心品种，适合炖煮。",
+   "cover": "/static/goods/goods-8.jpg"
+  },
+  {
+   "id": "9",
+   "shop_name": "竹林散养农场",
+   "category_id": "17",
+   "name": "散养土鸡蛋",
+   "subtitle": "竹林放养 蛋黄橙红",
+   "main_img": "/uploads/seed/goods-9.jpg",
+   "origin": "湖北省恩施土家族苗族自治州",
+   "is_zhunong": "1",
+   "min_price": "32.90",
+   "max_price": "59.90",
+   "sales": "480",
+   "rating": "4.0",
+   "review_count": "1",
+   "detail": "产地：湖北省恩施州。竹林散养，玉米稻谷喂养。",
+   "cover": "/static/goods/goods-9.jpg"
+  },
+  {
+   "id": "10",
+   "shop_name": "竹林散养农场",
+   "category_id": "17",
+   "name": "绿壳乌鸡蛋",
+   "subtitle": "营养蛋 礼盒装",
+   "main_img": "/uploads/seed/goods-10.jpg",
+   "origin": "湖北省恩施土家族苗族自治州",
+   "is_zhunong": "0",
+   "min_price": "45.90",
+   "max_price": "85.90",
+   "sales": "88",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：湖北省恩施州。乌鸡所产绿壳蛋，礼盒包装。",
+   "cover": "/static/goods/goods-10.jpg"
+  },
+  {
+   "id": "11",
+   "shop_name": "竹林散养农场",
+   "category_id": "17",
+   "name": "农家咸鸭蛋",
+   "subtitle": "流油起沙 助农价",
+   "main_img": "/uploads/seed/goods-11.jpg",
+   "origin": "湖北省恩施土家族苗族自治州",
+   "is_zhunong": "1",
+   "min_price": "25.90",
+   "max_price": "36.90",
+   "sales": "9",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "本批为农户自制咸鸭蛋，库存滞销，平台助农价销售。",
+   "cover": "/static/goods/goods-11.jpg"
+  },
+  {
+   "id": "12",
+   "shop_name": "晋北果园",
+   "category_id": "12",
+   "name": "冰糖心苹果",
+   "subtitle": "糖心明显 脆甜多汁",
+   "main_img": "/uploads/seed/goods-12.jpg",
+   "origin": "山西省运城市临猗县",
+   "is_zhunong": "0",
+   "min_price": "22.90",
+   "max_price": "42.90",
+   "sales": "265",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：山西省运城市临猗县。昼夜温差大，糖心形成。",
+   "cover": "/static/goods/goods-12.jpg"
+  },
+  {
+   "id": "13",
+   "shop_name": "晋北果园",
+   "category_id": "12",
+   "name": "阳光玫瑰葡萄",
+   "subtitle": "无籽 玫瑰香",
+   "main_img": "/uploads/seed/goods-13.jpg",
+   "origin": "云南省红河州",
+   "is_zhunong": "0",
+   "min_price": "25.90",
+   "max_price": "46.90",
+   "sales": "64",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：云南省红河州。无籽品种，甜度高。",
+   "cover": "/static/goods/goods-13.jpg"
+  },
+  {
+   "id": "14",
+   "shop_name": "黑土地粮仓",
+   "category_id": "16",
+   "name": "农家笨榨菜籽油",
+   "subtitle": "物理压榨 非转基因",
+   "main_img": "/uploads/seed/goods-14.jpg",
+   "origin": "黑龙江省哈尔滨市",
+   "is_zhunong": "1",
+   "min_price": "59.90",
+   "max_price": "108.90",
+   "sales": "73",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：黑龙江省。传统笨榨工艺，物理压榨。",
+   "cover": "/static/goods/goods-14.jpg"
+  },
+  {
+   "id": "15",
+   "shop_name": "黑土地粮仓",
+   "category_id": "16",
+   "name": "东北玉米胚芽油",
+   "subtitle": "清淡不腻 家庭装",
+   "main_img": "/uploads/seed/goods-15.jpg",
+   "origin": "吉林省长春市",
+   "is_zhunong": "0",
+   "min_price": "52.90",
+   "max_price": "99.90",
+   "sales": "192",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：吉林省。玉米胚芽提取，适合日常炒菜。",
+   "cover": "/static/goods/goods-15.jpg"
+  },
+  {
+   "id": "16",
+   "shop_name": "黑土地粮仓",
+   "category_id": "15",
+   "name": "五常糙米",
+   "subtitle": "粗粮 保留胚芽",
+   "main_img": "/uploads/seed/goods-16.jpg",
+   "origin": "黑龙江省哈尔滨市五常市",
+   "is_zhunong": "0",
+   "min_price": "39.90",
+   "max_price": "74.90",
+   "sales": "58",
+   "rating": "5.0",
+   "review_count": "0",
+   "detail": "产地：黑龙江省五常市。保留米糠层与胚芽，膳食纤维高。",
+   "cover": "/static/goods/goods-16.jpg"
+  }
+ ],
+ "skus": [
+  {
+   "id": "1",
+   "goods_id": "1",
+   "spec_name": "5斤装",
+   "price": "19.90",
+   "stock": "90"
+  },
+  {
+   "id": "2",
+   "goods_id": "1",
+   "spec_name": "10斤装",
+   "price": "34.90",
+   "stock": "48"
+  },
+  {
+   "id": "3",
+   "goods_id": "2",
+   "spec_name": "5斤装",
+   "price": "24.90",
+   "stock": "77"
+  },
+  {
+   "id": "4",
+   "goods_id": "2",
+   "spec_name": "9斤装",
+   "price": "42.90",
+   "stock": "29"
+  },
+  {
+   "id": "5",
+   "goods_id": "3",
+   "spec_name": "5kg装",
+   "price": "59.90",
+   "stock": "197"
+  },
+  {
+   "id": "6",
+   "goods_id": "3",
+   "spec_name": "10kg装",
+   "price": "109.90",
+   "stock": "100"
+  },
+  {
+   "id": "7",
+   "goods_id": "4",
+   "spec_name": "3斤装",
+   "price": "14.90",
+   "stock": "60"
+  },
+  {
+   "id": "8",
+   "goods_id": "4",
+   "spec_name": "5斤装",
+   "price": "22.90",
+   "stock": "40"
+  },
+  {
+   "id": "21",
+   "goods_id": "5",
+   "spec_name": "3斤装",
+   "price": "9.90",
+   "stock": "79"
+  },
+  {
+   "id": "22",
+   "goods_id": "5",
+   "spec_name": "5斤装",
+   "price": "15.90",
+   "stock": "50"
+  },
+  {
+   "id": "23",
+   "goods_id": "6",
+   "spec_name": "1kg装",
+   "price": "6.90",
+   "stock": "120"
+  },
+  {
+   "id": "24",
+   "goods_id": "6",
+   "spec_name": "2kg装",
+   "price": "12.90",
+   "stock": "80"
+  },
+  {
+   "id": "25",
+   "goods_id": "7",
+   "spec_name": "500g装",
+   "price": "3.90",
+   "stock": "150"
+  },
+  {
+   "id": "26",
+   "goods_id": "7",
+   "spec_name": "1kg装",
+   "price": "6.90",
+   "stock": "90"
+  },
+  {
+   "id": "27",
+   "goods_id": "8",
+   "spec_name": "5斤装",
+   "price": "8.90",
+   "stock": "299"
+  },
+  {
+   "id": "28",
+   "goods_id": "8",
+   "spec_name": "10斤装",
+   "price": "15.90",
+   "stock": "200"
+  },
+  {
+   "id": "29",
+   "goods_id": "9",
+   "spec_name": "30枚装",
+   "price": "32.90",
+   "stock": "199"
+  },
+  {
+   "id": "30",
+   "goods_id": "9",
+   "spec_name": "60枚装",
+   "price": "59.90",
+   "stock": "100"
+  },
+  {
+   "id": "31",
+   "goods_id": "10",
+   "spec_name": "30枚礼盒",
+   "price": "45.90",
+   "stock": "60"
+  },
+  {
+   "id": "32",
+   "goods_id": "10",
+   "spec_name": "60枚礼盒",
+   "price": "85.90",
+   "stock": "40"
+  },
+  {
+   "id": "33",
+   "goods_id": "11",
+   "spec_name": "20枚装",
+   "price": "25.90",
+   "stock": "40"
+  },
+  {
+   "id": "34",
+   "goods_id": "11",
+   "spec_name": "30枚装",
+   "price": "36.90",
+   "stock": "30"
+  },
+  {
+   "id": "35",
+   "goods_id": "12",
+   "spec_name": "5斤装",
+   "price": "22.90",
+   "stock": "150"
+  },
+  {
+   "id": "36",
+   "goods_id": "12",
+   "spec_name": "10斤装",
+   "price": "42.90",
+   "stock": "80"
+  },
+  {
+   "id": "37",
+   "goods_id": "13",
+   "spec_name": "2斤装",
+   "price": "25.90",
+   "stock": "50"
+  },
+  {
+   "id": "38",
+   "goods_id": "13",
+   "spec_name": "4斤装",
+   "price": "46.90",
+   "stock": "30"
+  },
+  {
+   "id": "39",
+   "goods_id": "14",
+   "spec_name": "2.5L装",
+   "price": "59.90",
+   "stock": "60"
+  },
+  {
+   "id": "40",
+   "goods_id": "14",
+   "spec_name": "5L装",
+   "price": "108.90",
+   "stock": "40"
+  },
+  {
+   "id": "41",
+   "goods_id": "15",
+   "spec_name": "5L装",
+   "price": "52.90",
+   "stock": "100"
+  },
+  {
+   "id": "42",
+   "goods_id": "15",
+   "spec_name": "5L×2装",
+   "price": "99.90",
+   "stock": "60"
+  },
+  {
+   "id": "43",
+   "goods_id": "16",
+   "spec_name": "5kg装",
+   "price": "39.90",
+   "stock": "80"
+  },
+  {
+   "id": "44",
+   "goods_id": "16",
+   "spec_name": "10kg装",
+   "price": "74.90",
+   "stock": "40"
+  }
+ ],
+ "trace": [
+  {
+   "batch_no": "PL20261210-01",
+   "trace_code": "ZNBFFQF89K",
+   "goods_id": "1",
+   "shop_name": "橙心橙意果园",
+   "goods_name": "赣南脐橙 现摘现发",
+   "production_date": "2026-12-05",
+   "shelf_life": "常温 15 天",
+   "origin": "江西省赣州市信丰县",
+   "farmer": "陈大叔"
+  }
+ ]
+}

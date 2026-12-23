@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "分类",
+  "navigationBarBackgroundColor": "#16a34a",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f7f5",
+  "usingComponents": {
+    "goods-card": "/components/goods-card/goods-card",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

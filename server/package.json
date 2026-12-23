@@ -1,0 +1,15 @@
+{
+  "name": "zhunong-mall-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "助农优选 · 农产品商城小程序服务端",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

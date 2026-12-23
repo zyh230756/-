@@ -1,0 +1,110 @@
+/* pages/list/list.wxss */
+.list-page {
+  min-height: 100vh;
+  background-color: #f5f7f5;
+}
+
+.list-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 20;
+  padding: 16rpx 24rpx 0;
+  background-color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(31, 41, 55, 0.05);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 20rpx;
+  border-radius: 36rpx;
+  background-color: #f5f7f5;
+}
+
+.search-icon {
+  font-size: 24rpx;
+  opacity: 0.7;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  margin-left: 10rpx;
+  font-size: 26rpx;
+  color: #1f2937;
+}
+
+.search-ph {
+  color: #9ca3af;
+  font-size: 26rpx;
+}
+
+.search-clear {
+  padding: 0 6rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  height: 84rpx;
+}
+
+.sort-item {
+  display: flex;
+  align-items: center;
+  margin-right: 48rpx;
+  font-size: 26rpx;
+  color: #4b5563;
+}
+
+.sort-active {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.sort-arrows {
+  display: flex;
+  flex-direction: column;
+  margin-left: 6rpx;
+}
+
+.arrow {
+  font-size: 14rpx;
+  line-height: 16rpx;
+  color: #d1d5db;
+}
+
+.arrow-on {
+  color: #16a34a;
+}
+
+.sort-total {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.list-body {
+  padding-top: 172rpx;
+  padding-bottom: 40rpx;
+}
+
+.goods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4rpx 24rpx 0;
+}
+
+.goods-cell {
+  width: calc(50% - 8rpx);
+  margin-bottom: 16rpx;
+}
+
+.goods-cell:nth-child(odd) {
+  margin-right: 16rpx;
+}

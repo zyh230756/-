@@ -1,0 +1,85 @@
+<view class="category-page">
+  <!-- 左侧一级分类 -->
+  <view class="cat-left">
+    <scroll-view class="cat-left-scroll" scroll-y="{{true}}">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="cat-tab {{activeId === item.id ? 'cat-tab-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCategoryTap"
+      >
+        <view class="cat-tab-bar" wx:if="{{activeId === item.id}}"></view>
+        <text class="cat-tab-text">{{item.name}}</text>
+      </view>
+      <view class="cat-left-pad"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 右侧内容 -->
+  <view class="cat-right">
+    <view class="state-block" wx:if="{{loading}}">
+      <view class="state-spinner"></view>
+      <view class="state-text">分类加载中…</view>
+    </view>
+
+    <view class="state-block" wx:elif="{{error}}">
+      <view class="state-text">{{error}}</view>
+      <view class="btn btn-ghost btn-sm state-btn" bindtap="loadCategories">重新加载</view>
+    </view>
+
+    <scroll-view
+      wx:else
+      class="cat-right-scroll"
+      scroll-y="{{true}}"
+      lower-threshold="120"
+      bindscrolltolower="onReachBottomInner"
+    >
+      <view class="cat-head">
+        <text class="cat-title">{{activeName}}</text>
+        <text class="cat-count" wx:if="{{total}}">共 {{total}} 件</text>
+      </view>
+
+      <!-- 二级分类宫格 -->
+      <view class="child-grid" wx:if="{{children.length}}">
+        <view
+          class="child-item {{childId === 0 ? 'child-active' : ''}}"
+          data-id="0"
+          bindtap="onChildTap"
+        >全部</view>
+        <view
+          wx:for="{{children}}"
+          wx:key="id"
+          class="child-item {{childId === item.id ? 'child-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onChildTap"
+        >{{item.name}}</view>
+      </view>
+
+      <!-- 商品两列 -->
+      <view class="goods-grid" wx:if="{{goods.length}}">
+        <view class="goods-cell" wx:for="{{goods}}" wx:key="id">
+          <goods-card item="{{item}}" bind:tap="onGoodsTap" />
+        </view>
+      </view>
+
+      <view class="loading-tip" wx:if="{{goodsLoading}}">加载中…</view>
+      <view class="loading-tip" wx:elif="{{!hasMore && goods.length}}">没有更多了</view>
+
+      <view class="goods-error" wx:if="{{goodsError}}">
+        <text class="goods-error-text">{{goodsError}}</text>
+        <view class="btn btn-ghost btn-sm" bindtap="reloadGoods">重新加载</view>
+      </view>
+
+      <empty-state
+        wx:if="{{!goodsLoading && !goods.length && !goodsError}}"
+        text="该分类下暂无商品"
+        tip="换个分类看看，或下拉刷新"
+        btn-text="刷新试试"
+        bind:action="reloadGoods"
+      />
+
+      <view class="cat-bottom-pad"></view>
+    </scroll-view>
+  </view>
+</view>

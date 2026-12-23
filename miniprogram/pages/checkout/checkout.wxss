@@ -1,0 +1,299 @@
+/* pages/checkout/checkout.wxss */
+.checkout-page {
+  padding: 16rpx 0 0;
+}
+
+.login-wrap {
+  padding-top: 60rpx;
+}
+
+/* 收货地址 */
+.address-card {
+  display: flex;
+  align-items: center;
+  margin: 0 24rpx;
+  padding: 24rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+}
+
+.address-icon {
+  width: 56rpx;
+  font-size: 34rpx;
+}
+
+.address-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.address-top {
+  display: flex;
+  align-items: center;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.address-phone {
+  margin-left: 16rpx;
+  font-size: 26rpx;
+  color: #4b5563;
+}
+
+.address-default {
+  margin-left: 12rpx;
+}
+
+.address-detail {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 36rpx;
+}
+
+.address-arrow {
+  margin-left: 12rpx;
+  font-size: 30rpx;
+  color: #d1d5db;
+}
+
+.address-empty-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.address-empty-tip {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.address-add-btn {
+  flex-shrink: 0;
+  height: 56rpx;
+  padding: 0 24rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid #16a34a;
+  color: #16a34a;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+/* 商品清单 */
+.goods-card-wrap {
+  margin: 16rpx 24rpx 0;
+  padding: 0 24rpx 8rpx;
+}
+
+.shop-line {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  border-bottom: 1rpx solid #eceef0;
+}
+
+.shop-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.shop-tag {
+  margin-left: 12rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 20rpx;
+}
+
+.checkout-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+}
+
+.item-cover {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background-color: #f3f4f6;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #1f2937;
+  line-height: 38rpx;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.item-spec {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.item-right {
+  margin-left: 16rpx;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.item-price {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ea580c;
+}
+
+.item-qty {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+/* 备注 */
+.remark-card {
+  display: flex;
+  align-items: center;
+  margin: 16rpx 24rpx 0;
+  padding: 24rpx;
+}
+
+.remark-label {
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #1f2937;
+}
+
+.remark-input {
+  flex: 1;
+  margin-left: 20rpx;
+  font-size: 26rpx;
+  color: #1f2937;
+  text-align: right;
+}
+
+.remark-ph {
+  color: #9ca3af;
+  font-size: 24rpx;
+}
+
+/* 金额 */
+.amount-card {
+  margin: 16rpx 24rpx 0;
+  padding: 8rpx 24rpx 20rpx;
+}
+
+.amount-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76rpx;
+}
+
+.amount-label {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.amount-value {
+  font-size: 26rpx;
+  color: #1f2937;
+}
+
+.amount-total .amount-label {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.amount-price {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #ea580c;
+}
+
+.amount-tip {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #9ca3af;
+}
+
+.goods-empty {
+  padding-top: 40rpx;
+}
+
+.checkout-space {
+  height: 150rpx;
+}
+
+/* 底部提交栏 */
+.checkout-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background-color: #ffffff;
+  box-shadow: 0 -4rpx 16rpx rgba(31, 41, 55, 0.06);
+}
+
+.bar-total {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.bar-label {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.bar-price {
+  margin-left: 8rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ea580c;
+}
+
+.bar-submit {
+  height: 80rpx;
+  padding: 0 48rpx;
+  border-radius: 40rpx;
+  background-image: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar-submit-disabled {
+  opacity: 0.6;
+}

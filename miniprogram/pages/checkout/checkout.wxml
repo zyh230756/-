@@ -1,0 +1,110 @@
+<view class="page checkout-page">
+  <view wx:if="{{needLogin}}" class="login-wrap">
+    <empty-state text="请先登录" tip="登录后才能提交订单" btn-text="去登录" bind:action="goLogin" />
+  </view>
+
+  <block wx:else>
+    <view class="state-block" wx:if="{{loading}}">
+      <view class="state-spinner"></view>
+      <view class="state-text">正在准备订单…</view>
+    </view>
+
+    <view class="state-block" wx:elif="{{error}}">
+      <view class="state-text">{{error}}</view>
+      <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+    </view>
+
+    <block wx:else>
+      <!-- 收货地址 -->
+      <view class="address-card" bindtap="goAddress">
+        <block wx:if="{{address}}">
+          <view class="address-icon">📍</view>
+          <view class="address-body">
+            <view class="address-top">
+              <text class="address-name">{{address.name}}</text>
+              <text class="address-phone">{{address.phone}}</text>
+              <text class="tag tag-green address-default" wx:if="{{address.isDefault}}">默认</text>
+            </view>
+            <view class="address-detail">{{address.region}} {{address.detail}}</view>
+          </view>
+          <text class="address-arrow">›</text>
+        </block>
+        <block wx:else>
+          <view class="address-icon">📍</view>
+          <view class="address-body">
+            <view class="address-empty-title">还没有收货地址</view>
+            <view class="address-empty-tip">点击添加收货地址，方便农户尽快发货</view>
+          </view>
+          <view class="address-add-btn">去添加</view>
+        </block>
+      </view>
+
+      <!-- 商品清单 -->
+      <view class="card goods-card-wrap" wx:if="{{items.length}}">
+        <view class="shop-line">
+          <text class="shop-name">助农优选自营</text>
+          <text class="shop-tag">产地直发</text>
+        </view>
+        <view class="checkout-item" wx:for="{{items}}" wx:key="_key">
+          <image class="item-cover" src="{{item.coverUrl}}" mode="aspectFill" />
+          <view class="item-info">
+            <view class="item-name">{{item.name}}</view>
+            <view class="item-spec">{{item.specName}}</view>
+          </view>
+          <view class="item-right">
+            <view class="item-price">¥{{item.priceText}}</view>
+            <view class="item-qty">x{{item.qty}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 备注 -->
+      <view class="card remark-card">
+        <text class="remark-label">订单备注</text>
+        <input
+          class="remark-input"
+          value="{{remark}}"
+          maxlength="50"
+          placeholder="选填，如：请放快递柜"
+          placeholder-class="remark-ph"
+          bindinput="onRemarkInput"
+        />
+      </view>
+
+      <!-- 金额明细 -->
+      <view class="card amount-card">
+        <view class="amount-row">
+          <text class="amount-label">商品金额</text>
+          <text class="amount-value">¥{{goodsAmount}}</text>
+        </view>
+        <view class="amount-row">
+          <text class="amount-label">运费</text>
+          <text class="amount-value">{{freight === '0.00' ? '免运费' : '¥' + freight}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="amount-row amount-total">
+          <text class="amount-label">合计</text>
+          <text class="amount-price">¥{{totalAmount}}</text>
+        </view>
+        <view class="amount-tip">满 39 元免运费，未满收取 6 元配送费</view>
+      </view>
+
+      <view wx:if="{{!items.length}}" class="goods-empty">
+        <empty-state text="没有可结算的商品" tip="返回购物车勾选商品后再来结算" btn-text="去购物车" bind:action="goCart" />
+      </view>
+
+      <view class="checkout-space"></view>
+
+      <!-- 底部提交栏 -->
+      <view class="checkout-bar" wx:if="{{items.length}}">
+        <view class="bar-total">
+          <text class="bar-label">应付</text>
+          <text class="bar-price">¥{{totalAmount}}</text>
+        </view>
+        <view class="bar-submit {{submitting ? 'bar-submit-disabled' : ''}}" bindtap="submitOrder">
+          {{submitting ? '提交中…' : '提交订单'}}
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

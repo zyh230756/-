@@ -1,0 +1,189 @@
+<view class="detail-page">
+  <view class="state-block" wx:if="{{loading}}">
+    <view class="state-spinner"></view>
+    <view class="state-text">商品加载中…</view>
+  </view>
+
+  <view class="state-block" wx:elif="{{error}}">
+    <view class="state-text">{{error}}</view>
+    <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <!-- 图集 -->
+    <view class="gallery">
+      <swiper
+        class="gallery-swiper"
+        circular="{{images.length > 1}}"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{images}}" wx:key="*this">
+          <image
+            class="gallery-img"
+            src="{{item}}"
+            mode="aspectFill"
+            data-index="{{index}}"
+            bindtap="previewImage"
+          />
+        </swiper-item>
+      </swiper>
+      <view class="gallery-count">{{current + 1}} / {{images.length}}</view>
+    </view>
+
+    <!-- 价格与标题 -->
+    <view class="price-card">
+      <view class="price-row">
+        <view class="price-main"><text class="price-symbol">¥</text>{{skuPriceText}}</view>
+        <view class="price-origin" wx:if="{{originPriceText}}">¥{{originPriceText}}</view>
+        <view class="price-right">
+          <text class="price-sales">已售 {{salesText}}</text>
+          <text class="price-rating">★ {{goods.rating}}</text>
+        </view>
+      </view>
+
+      <view class="goods-name">{{goods.name}}</view>
+      <view class="goods-subtitle" wx:if="{{goods.subtitle}}">{{goods.subtitle}}</view>
+
+      <view class="tag-row">
+        <view class="tag tag-green" wx:if="{{goods.isZhunong}}">助农 · 农户直供</view>
+        <view class="tag tag-gray">产地 {{goods.origin}}</view>
+        <view class="tag tag-orange" wx:if="{{goods.shopName}}">{{goods.shopName}}</view>
+      </view>
+    </view>
+
+    <!-- 规格选择 -->
+    <view class="cell-card" data-action="cart" bindtap="openSku">
+      <text class="cell-label">选择</text>
+      <text class="cell-value">{{skuName || '请选择规格'}}</text>
+      <text class="cell-stock" wx:if="{{skuStock}}">库存 {{skuStock}}</text>
+      <text class="cell-arrow">›</text>
+    </view>
+
+    <!-- 溯源卡片 -->
+    <view class="trace-card" wx:if="{{traceCode}}" bindtap="goTrace">
+      <view class="trace-left">
+        <text class="trace-icon">🌱</text>
+        <view class="trace-info">
+          <view class="trace-title">全程可溯源 · 产地直发</view>
+          <view class="trace-code">溯源码 {{traceCode}}</view>
+        </view>
+      </view>
+      <text class="trace-link">查看溯源 ›</text>
+    </view>
+    <view class="trace-card trace-card-empty" wx:else>
+      <view class="trace-left">
+        <text class="trace-icon">🌱</text>
+        <view class="trace-info">
+          <view class="trace-title">该商品暂未提供溯源信息</view>
+          <view class="trace-code">可咨询客服了解更多产地信息</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品参数 -->
+    <view class="block-card" wx:if="{{params.length}}">
+      <view class="block-title">商品参数</view>
+      <view class="param-row" wx:for="{{params}}" wx:key="label">
+        <text class="param-label">{{item.label}}</text>
+        <text class="param-value">{{item.value}}</text>
+      </view>
+    </view>
+
+    <!-- 商品详情 -->
+    <view class="block-card" wx:if="{{goods.detail}}">
+      <view class="block-title">商品详情</view>
+      <view class="detail-text">{{goods.detail}}</view>
+    </view>
+
+    <!-- 用户评价 -->
+    <view class="block-card">
+      <view class="block-title">用户评价（{{goods.reviewCount || 0}}）</view>
+      <view class="review" wx:for="{{reviews}}" wx:key="id">
+        <image class="review-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view class="review-body">
+          <view class="review-top">
+            <text class="review-user">{{item.user}}</text>
+            <text class="review-date">{{item.dateText}}</text>
+          </view>
+          <view class="review-stars">{{item.stars}}</view>
+          <view class="review-content">{{item.content}}</view>
+        </view>
+      </view>
+      <view class="review-empty" wx:if="{{!reviews.length}}">还没有评价，期待你的第一条分享</view>
+    </view>
+
+    <!-- 同类推荐 -->
+    <view class="section" wx:if="{{recommend.length}}">
+      <view class="section-head">
+        <view class="section-title">同类推荐</view>
+      </view>
+      <scroll-view class="rec-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <view class="rec-inner">
+          <view class="rec-item" wx:for="{{recommend}}" wx:key="id">
+            <goods-card item="{{item}}" bind:tap="onRecommendTap" />
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="detail-bottom-space"></view>
+
+    <!-- 底部操作栏 -->
+    <view class="detail-bar">
+      <view class="bar-icon" bindtap="customerService">
+        <text class="bar-emoji">💬</text>
+        <text class="bar-text">客服</text>
+      </view>
+      <view class="bar-icon" bindtap="toggleFavorite">
+        <text class="bar-emoji">{{favorite ? '❤️' : '🤍'}}</text>
+        <text class="bar-text">收藏</text>
+      </view>
+      <view class="bar-cart" bindtap="addToCart">加入购物车</view>
+      <view class="bar-buy" bindtap="buyNow">立即购买</view>
+    </view>
+
+    <!-- SKU 弹层 -->
+    <view class="sku-mask" wx:if="{{showSku}}" bindtap="closeSku">
+      <view class="sku-sheet" catchtap="noop">
+        <view class="sku-top">
+          <image class="sku-cover" src="{{images[0]}}" mode="aspectFill" />
+          <view class="sku-top-info">
+            <view class="sku-price"><text class="price-symbol">¥</text>{{skuPriceText}}</view>
+            <view class="sku-stock">库存 {{skuStock}} 件</view>
+            <view class="sku-selected">已选：{{skuName || '请选择规格'}}</view>
+          </view>
+          <text class="sku-close" bindtap="closeSku">✕</text>
+        </view>
+
+        <view class="sku-title">规格</view>
+        <view class="sku-list">
+          <view
+            class="sku-item {{skuId === item.id ? 'sku-item-active' : ''}}"
+            wx:for="{{skus}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="chooseSku"
+          >{{item.specName}}</view>
+        </view>
+
+        <view class="sku-qty">
+          <text class="sku-qty-label">购买数量</text>
+          <view class="stepper">
+            <view
+              class="step-btn {{qty > 1 ? '' : 'step-btn-disabled'}}"
+              data-type="minus"
+              bindtap="changeSkuQty"
+            >−</view>
+            <view class="step-num">{{qty}}</view>
+            <view class="step-btn" data-type="plus" bindtap="changeSkuQty">+</view>
+          </view>
+        </view>
+
+        <view class="sku-confirm" bindtap="confirmSku">
+          {{skuAction === 'buy' ? '立即购买' : '加入购物车'}}
+        </view>
+        <view class="sku-safe"></view>
+      </view>
+    </view>
+  </block>
+</view>

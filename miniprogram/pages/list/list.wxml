@@ -1,0 +1,69 @@
+<view class="list-page">
+  <!-- 固定顶部：搜索 + 排序 -->
+  <view class="list-header">
+    <view class="search">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{inputValue}}"
+        placeholder="搜索农产品名称，如 脐橙"
+        placeholder-class="search-ph"
+        confirm-type="search"
+        focus="{{searchFocus}}"
+        bindinput="onInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <text class="search-clear" wx:if="{{inputValue}}" bindtap="clearKeyword">✕</text>
+    </view>
+
+    <view class="sort-bar">
+      <view class="sort-item {{sort === '' ? 'sort-active' : ''}}" data-key="default" bindtap="onSortTap">综合</view>
+      <view class="sort-item {{sort === 'sales' ? 'sort-active' : ''}}" data-key="sales" bindtap="onSortTap">销量</view>
+      <view
+        class="sort-item {{sort === 'price_asc' || sort === 'price_desc' ? 'sort-active' : ''}}"
+        data-key="price"
+        bindtap="onSortTap"
+      >
+        <text>价格</text>
+        <view class="sort-arrows">
+          <text class="arrow {{sort === 'price_asc' ? 'arrow-on' : ''}}">▲</text>
+          <text class="arrow {{sort === 'price_desc' ? 'arrow-on' : ''}}">▼</text>
+        </view>
+      </view>
+      <view class="sort-total" wx:if="{{total}}">共 {{total}} 件</view>
+    </view>
+  </view>
+
+  <view class="list-body">
+    <!-- 加载中 -->
+    <view class="state-block" wx:if="{{loading}}">
+      <view class="state-spinner"></view>
+      <view class="state-text">正在加载商品…</view>
+    </view>
+
+    <!-- 加载失败 -->
+    <view class="state-block" wx:elif="{{error}}">
+      <view class="state-text">{{error}}</view>
+      <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+    </view>
+
+    <block wx:else>
+      <view class="goods-grid" wx:if="{{list.length}}">
+        <view class="goods-cell" wx:for="{{list}}" wx:key="id">
+          <goods-card item="{{item}}" bind:tap="onGoodsTap" />
+        </view>
+      </view>
+
+      <empty-state
+        wx:if="{{!list.length}}"
+        text="没有找到相关商品"
+        tip="换个关键词试试，或看看别的分类"
+        btn-text="清空搜索"
+        bind:action="clearKeyword"
+      />
+
+      <view class="loading-tip" wx:if="{{loadingMore}}">正在加载更多…</view>
+      <view class="loading-tip" wx:elif="{{list.length && !hasMore}}">已经到底啦 ~</view>
+    </block>
+  </view>
+</view>

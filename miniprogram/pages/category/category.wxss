@@ -1,0 +1,144 @@
+/* pages/category/category.wxss */
+page {
+  height: 100%;
+  background-color: #f5f7f5;
+}
+
+.category-page {
+  display: flex;
+  height: 100vh;
+  background-color: #f5f7f5;
+}
+
+/* 左侧一级分类 */
+.cat-left {
+  width: 180rpx;
+  flex-shrink: 0;
+  background-color: #f0f3f1;
+  height: 100%;
+}
+
+.cat-left-scroll {
+  height: 100%;
+}
+
+.cat-tab {
+  position: relative;
+  height: 104rpx;
+  display: flex;
+  align-items: center;
+  padding-left: 24rpx;
+}
+
+.cat-tab-active {
+  background-color: #ffffff;
+}
+
+.cat-tab-bar {
+  position: absolute;
+  left: 0;
+  top: 32rpx;
+  width: 6rpx;
+  height: 40rpx;
+  border-radius: 0 6rpx 6rpx 0;
+  background-color: #16a34a;
+}
+
+.cat-tab-text {
+  font-size: 26rpx;
+  color: #4b5563;
+}
+
+.cat-tab-active .cat-tab-text {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.cat-left-pad {
+  height: 120rpx;
+}
+
+/* 右侧 */
+.cat-right {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+.cat-right-scroll {
+  height: 100%;
+}
+
+.cat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 24rpx 24rpx 8rpx;
+}
+
+.cat-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.cat-count {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.child-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 8rpx 16rpx 4rpx;
+}
+
+.child-item {
+  margin: 8rpx;
+  padding: 0 20rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  border-radius: 28rpx;
+  background-color: #f3f4f6;
+  font-size: 24rpx;
+  color: #4b5563;
+}
+
+.child-active {
+  background-color: #dcfce7;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.goods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 12rpx 20rpx 0;
+}
+
+.goods-cell {
+  width: calc(50% - 8rpx);
+  margin-bottom: 16rpx;
+}
+
+.goods-cell:nth-child(odd) {
+  margin-right: 16rpx;
+}
+
+.goods-error {
+  padding: 40rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.goods-error-text {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-bottom: 16rpx;
+}
+
+.cat-bottom-pad {
+  height: 40rpx;
+}

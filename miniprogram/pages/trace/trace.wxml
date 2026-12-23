@@ -1,0 +1,83 @@
+<view class="page trace-page">
+  <view class="state-block" wx:if="{{loading}}">
+    <view class="state-spinner"></view>
+    <view class="state-text">溯源信息加载中…</view>
+  </view>
+
+  <view class="state-block" wx:elif="{{error}}">
+    <view class="state-text">{{error}}</view>
+    <view class="btn btn-ghost btn-sm state-btn" bindtap="retry">重新加载</view>
+    <view class="btn btn-plain btn-sm state-btn" bindtap="goHome">返回首页</view>
+  </view>
+
+  <block wx:else>
+    <!-- 溯源头部 -->
+    <view class="trace-hero">
+      <view class="hero-badge">🌱 全程可溯源</view>
+      <view class="hero-goods">{{trace.goodsName}}</view>
+      <view class="hero-code" bindtap="copyCode">
+        溯源码 {{trace.traceCode}}
+        <text class="hero-copy">复制</text>
+      </view>
+      <view class="hero-batch">批次号 {{trace.batchNo}}</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="card info-card">
+      <view class="card-title">产品信息</view>
+      <view class="info-row">
+        <text class="info-label">产品名称</text>
+        <text class="info-value">{{trace.goodsName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">供应店铺</text>
+        <text class="info-value">{{trace.shopName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">产地产区</text>
+        <text class="info-value">{{trace.origin}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">种植农户</text>
+        <text class="info-value">{{trace.farmer}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">生产日期</text>
+        <text class="info-value">{{trace.productionDate}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">保质期</text>
+        <text class="info-value">{{trace.shelfLife}}</text>
+      </view>
+    </view>
+
+    <!-- 溯源记录 -->
+    <view class="card record-card" wx:if="{{records.length}}">
+      <view class="card-title">溯源记录</view>
+      <view class="timeline">
+        <view class="timeline-node" wx:for="{{records}}" wx:key="_key">
+          <view class="timeline-axis">
+            <view class="timeline-dot {{index === 0 ? 'timeline-dot-active' : ''}}"></view>
+            <view class="timeline-line" wx:if="{{!item.isLast}}"></view>
+          </view>
+          <view class="timeline-content">
+            <view class="timeline-node-name {{index === 0 ? 'timeline-node-active' : ''}}">{{item.node}}</view>
+            <view class="timeline-desc">{{item.desc}}</view>
+            <view class="timeline-time">{{item.timeText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <empty-state
+      wx:else
+      text="暂无溯源记录"
+      tip="该批次尚未上传流通记录，可联系客服了解详情"
+    />
+
+    <view class="trace-footer">
+      <view class="footer-line">助农优选 · 一物一码 全程可查</view>
+      <view class="footer-sub">溯源码由产地合作社上传，如有疑问请联系客服</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,93 @@
+<view class="mine-page">
+  <!-- 顶部个人信息 -->
+  <view class="mine-hero" style="padding-top: {{statusBarHeight}}px;">
+    <view class="mine-hero-deco"></view>
+    <view class="mine-user">
+      <view class="avatar">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="avatar-text">{{avatarText}}</text>
+      </view>
+
+      <view class="user-info">
+        <view class="user-name" wx:if="{{logged}}">{{user.nickname}}</view>
+        <view class="user-name" wx:else>未登录</view>
+        <view class="user-desc" wx:if="{{logged}}">
+          <text>{{user.phone || '演示账号'}}</text>
+          <text class="user-tag">助农会员</text>
+        </view>
+        <view class="user-desc" wx:else>登录后可查看订单、地址与溯源</view>
+      </view>
+
+      <view class="login-btn" wx:if="{{!logged}}" bindtap="login">登录</view>
+      <view class="logout-btn" wx:else bindtap="logout">退出</view>
+    </view>
+  </view>
+
+  <!-- 订单四宫格 -->
+  <view class="order-card">
+    <view class="order-head" data-status="all" bindtap="goOrders">
+      <text class="order-title">我的订单</text>
+      <text class="order-more">全部订单 ›</text>
+    </view>
+    <view class="order-grid">
+      <view class="order-item" data-status="unpaid" bindtap="goOrders">
+        <view class="order-icon">
+          <text class="order-emoji">💰</text>
+          <text class="order-badge" wx:if="{{stats.unpaid}}">{{stats.unpaid}}</text>
+        </view>
+        <text class="order-label">待付款</text>
+      </view>
+      <view class="order-item" data-status="paid" bindtap="goOrders">
+        <view class="order-icon">
+          <text class="order-emoji">📦</text>
+          <text class="order-badge" wx:if="{{stats.paid}}">{{stats.paid}}</text>
+        </view>
+        <text class="order-label">待发货</text>
+      </view>
+      <view class="order-item" data-status="shipped" bindtap="goOrders">
+        <view class="order-icon">
+          <text class="order-emoji">🚚</text>
+          <text class="order-badge" wx:if="{{stats.shipped}}">{{stats.shipped}}</text>
+        </view>
+        <text class="order-label">待收货</text>
+      </view>
+      <view class="order-item" data-status="finished" bindtap="goOrders">
+        <view class="order-icon">
+          <text class="order-emoji">✅</text>
+          <text class="order-badge" wx:if="{{stats.finished}}">{{stats.finished}}</text>
+        </view>
+        <text class="order-label">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-card">
+    <view class="menu-item" data-key="address" bindtap="goMenu">
+      <text class="menu-icon">📍</text>
+      <text class="menu-title">收货地址</text>
+      <text class="menu-desc">管理常用地址</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-key="trace" bindtap="goMenu">
+      <text class="menu-icon">🌱</text>
+      <text class="menu-title">我的溯源</text>
+      <text class="menu-desc">查看农产品溯源记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-key="service" bindtap="goMenu">
+      <text class="menu-icon">💬</text>
+      <text class="menu-title">客服中心</text>
+      <text class="menu-desc">400-800-1668</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-key="about" bindtap="goMenu">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-title">关于助农优选</text>
+      <text class="menu-desc">v1.0.0</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="mine-footer">助农优选 · 让好农货走出大山</view>
+</view>
